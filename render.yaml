@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: stockroom-shop
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m compileall -q .
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: HOST
+        value: 0.0.0.0
+      - key: SHOP_DB_PATH
+        value: /tmp/shop.db
+      - key: SHOP_SECURE_COOKIES
+        value: "1"
+      - key: SHOP_SETUP_KEY
+        generateValue: true
